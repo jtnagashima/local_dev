@@ -105,6 +105,12 @@ setup_aws_emulator:
       -e HOME="$HOME" -v "$HOME/.aws/emulator:$HOME/.aws/emulator" \
       localhost/aws-emulator -p {{aws_emulator_port}}
 
+setup_terrform_remote_state_s3_bucket:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    echo "Setting up Terraform remote state S3 bucket..."
+    aws s3 mb s3://tfstate
+
 teardown_aws_emulator:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -121,6 +127,7 @@ setup:
     @just check_symlinks
     @just check_podman_machine
     @just setup_aws_emulator
+    @just setup_terrform_remote_state_s3_bucket
     cd tf && terraform init && terraform apply
     @just tf_export_kubeconfig
     @just tf_env

@@ -1,6 +1,7 @@
 # Terraform working directory
 **/.terraform/*
 **/tf/.terraform.d/
+.terraform.d/
 
 # Terraform state files
 *.tfstate
@@ -40,6 +41,7 @@ tfplan
 *.pfx
 
 # Sensitive directories
+.aws/
 .kube/
 
 # Editor / IDE files

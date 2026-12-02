@@ -10,5 +10,7 @@ exec podman run --rm ${tty_flags[@]+"${tty_flags[@]}"} \
     -v "$(pwd)":/workspace:Z \
     -w /workspace \
     -v /run/podman/podman.sock:/run/podman/podman.sock \
+    -v "$HOME/.aws/emulator/9297/emulator_credentials:/workspace/.aws/credentials:ro,Z" \
+    -e AWS_REGION=us-east-1 \
     --security-opt label=disable \
     localhost/terraform-kind "$@"
